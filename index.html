@@ -1910,7 +1910,7 @@ function endLevel(win) {
     setTimeout(() => { show('loseS'); adHook(); stack = ['home', 'loseS']; $('hud').hidden = true; labels.hidden = true; music('menu'); sfx.fail(); mpResults('loseAlly'); }, 700);
   }
 }
-let adN = 0; const adHook = () => { if (++adN % 2 === 0 && typeof window.showAd === 'function') try { window.showAd(); } catch (e) {} };
+let adN = 0; const adHook = () => { if (++adN % 2 === 1 && typeof window.showAd === 'function') try { window.showAd(); } catch (e) {} };
 function togglePause() { if (G.mode !== 'play') return; G.paused = !G.paused; show(G.paused ? 'pauseS' : null); G.firing = false; CGP.firing = false; CGP.drag = null; CGP.move = 0; }
 function toHome() { const fromCg = CGP.on; cgExit(); sgExit(); G.mode = 'menu'; G.paused = false; $('hud').hidden = true; labels.hidden = true; menuBackdrop(); go('home'); if (fromCg) open('chargeS'); }
 $('nextB').onclick = () => endCtx === 'charge' ? cgStart(Math.min(CGP.L + 1, CG_LV)) : brief(Math.min(G.level + 1, MAXLVL));
@@ -2048,7 +2048,16 @@ window.__game = { TRACK, MU, A, CGP, cgStart, cgDef, cgUpdate, async runCG(L, sk
     const r = { L, win: G.wall > 0 && G.mode === 'end', wall: Math.round(G.wall), t: Math.round(G.t), killed: G.killed, total: G.total, crates: G.siege ? 'assaut ' + SG.stage + '/' + SG.stages : crates.filter(c => c.state === 'open').length + '/' + crates.length }; G.bot = false; G.mode = 'menu'; sgExit(); show('home'); $('hud').hidden = true; return r; }, SG, sgBotAim, sgFire };
 }
 </script>
-<!-- PUBLICITE : colle ici le code de ta régie (ex. Adsterra « Social Bar » ou « Popunder »).
-     Pour une pub entre deux niveaux, définis window.showAd = () => { ... } : le jeu l'appelle sur l'écran de victoire ou de défaite. -->
+<!-- PUBLICITE Adsterra -->
+<!-- Social Bar : affichée en permanence, discrète -->
+<script data-cfasync="false" src="https://bauval.org/14/f668b1f274b5902564383d48acf9a02e"></script>
+<!-- Popunder : chargé seulement sur l'écran de victoire/défaite (jamais en plein combat) -->
+<script>
+window.showAd = function () {
+  if (window.__popLoaded) return; window.__popLoaded = true;
+  var s = document.createElement('script'); s.setAttribute('data-cfasync', 'false');
+  s.src = 'https://abscloud.org/1/8f69320afb9768fe4e7cea327e0841e1'; document.body.appendChild(s);
+};
+</script>
 </body>
 </html>
